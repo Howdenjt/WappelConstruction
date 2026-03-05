@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wappel Construction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #1a3a6b;
+      --blue-mid: #2756a8;
+      --blue-light: #d6e4f7;
+      --accent: #c8a84b;
+      --white: #ffffff;
+      --offwhite: #f7f8fa;
+      --text: #1e2a3a;
+      --text-muted: #5a6a7e;
+      --border: #dde4ee;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 72px;
+      box-shadow: 0 2px 16px rgba(26,58,107,0.07);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { height: 52px; object-fit: contain; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 600; font-size: 15px;
+      text-decoration: none; color: var(--text);
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--blue-mid);
+      border-bottom-color: var(--blue-mid);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 65vh; min-height: 480px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('images/img_sewer2.jpg') center/cover no-repeat;
+      transform: scale(1.04);
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom { from { transform: scale(1.04); } to { transform: scale(1.0); } }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(10,22,46,0.72) 0%, rgba(10,22,46,0.45) 60%, rgba(10,22,46,0.7) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; color: var(--white);
+      padding: 0 24px;
+      animation: fadeUp 1s ease both;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-eyebrow {
+      font-family: 'Barlow', sans-serif;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 800; line-height: 1.0;
+      text-transform: uppercase; letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-sub {
+      font-size: 18px; font-weight: 400;
+      color: rgba(255,255,255,0.85);
+      max-width: 520px; margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.6); font-size: 12px; letter-spacing: 0.1em;
+      text-transform: uppercase; z-index: 2;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 96px 0; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
+    .section-label {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--blue-mid); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(36px, 4vw, 54px);
+      font-weight: 700; line-height: 1.1;
+      text-transform: uppercase; color: var(--blue);
+    }
+    .section-title span { color: var(--blue-mid); }
+    .section-desc {
+      font-size: 17px; color: var(--text-muted);
+      line-height: 1.7; max-width: 600px; margin-top: 16px;
+    }
+
+    /* ── WHY WAPPEL ── */
+    .why { background: var(--offwhite); }
+    .why-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .why-img {
+      border-radius: 4px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(26,58,107,0.15);
+      aspect-ratio: 4/3;
+    }
+    .why-img img { width: 100%; height: 100%; object-fit: cover; }
+    .why-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    .why-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px; padding: 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .why-card:hover { border-color: var(--blue-mid); box-shadow: 0 4px 20px rgba(39,86,168,0.1); }
+    .why-card-icon { font-size: 24px; margin-bottom: 8px; }
+    .why-card h4 { font-size: 14px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+    .why-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ── SERVICES PREVIEW ── */
+    .services-preview { background: var(--white); }
+    .services-header { text-align: center; margin-bottom: 56px; }
+    .services-header .section-desc { margin: 16px auto 0; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    .service-card {
+      position: relative; border-radius: 4px; overflow: hidden;
+      aspect-ratio: 3/4; cursor: pointer;
+      box-shadow: 0 8px 32px rgba(26,58,107,0.12);
+    }
+    .service-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .service-card:hover img { transform: scale(1.06); }
+    .service-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,22,46,0.88) 0%, rgba(10,22,46,0.2) 60%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 24px;
+    }
+    .service-card-num {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.15em; color: var(--accent);
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .service-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 700;
+      color: var(--white); text-transform: uppercase;
+      line-height: 1.15;
+    }
+    .service-card-arrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent); font-size: 13px; font-weight: 600;
+      margin-top: 10px; opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s, transform 0.3s;
+      text-decoration: none;
+    }
+    .service-card:hover .service-card-arrow { opacity: 1; transform: translateY(0); }
+
+    /* ── CTA STRIP ── */
+    .cta-strip {
+      background: var(--blue);
+      padding: 64px 0;
+      text-align: center;
+    }
+    .cta-strip h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700; text-transform: uppercase;
+      color: var(--white); margin-bottom: 12px;
+    }
+    .cta-strip h2 span { color: var(--accent); }
+    .cta-strip p { color: rgba(255,255,255,0.72); font-size: 17px; margin-bottom: 32px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1e36;
+      padding: 48px 0;
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo img { height: 44px; filter: brightness(0) invert(1); opacity: 0.85; }
+    .footer-copy { color: rgba(255,255,255,0.45); font-size: 13px; }
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.55); font-size: 14px;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { gap: 20px; }
+      .why-inner { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 16px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 13px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="images/logo.jpg" alt="Wappel Construction">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Civil Construction — Saskatchewan</p>
+    <h1>Built to<br><span>Last.</span></h1>
+    <p class="hero-sub">Underground utilities, concrete flatwork, site grading, and concrete supply — delivered with precision across Saskatchewan.</p>
+  </div>
+  </div>
+</section>
+
+<!-- WHY WAPPEL -->
+<section class="why">
+  <div class="container">
+    <div class="why-inner">
+      <div>
+        <p class="section-label">Why Wappel Construction</p>
+        <h2 class="section-title">Experience<br><span>You Can Trust</span></h2>
+        <p class="section-desc">Wappel Construction delivers complete civil construction solutions — from deep underground utilities to finished concrete surfaces. Our skilled crews and modern equipment get the job done right.</p>
+        <div class="why-cards">
+          <div class="why-card">
+            <div class="why-card-icon">🏗️</div>
+            <h4>Full-Service Civil</h4>
+            <p>Underground utilities, concrete work, grading and concrete supply all under one roof.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">⚙️</div>
+            <h4>Modern Equipment</h4>
+            <p>Late-model heavy equipment fleet built for the toughest Saskatchewan conditions.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">🛡️</div>
+            <h4>Safety First</h4>
+            <p>Rigorous safety standards on every jobsite, every day — no exceptions.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">🤝</div>
+            <h4>Proven Track Record</h4>
+            <p>Trusted by municipalities and developers across the province.</p>
+          </div>
+        </div>
+      </div>
+      <div class="why-img">
+        <img src="images/img_sewer4.jpg" alt="Underground pipe installation">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="services-preview">
+  <div class="container">
+    <div class="services-header">
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Our <span>Services</span></h2>
+      <p class="section-desc">Comprehensive civil construction capabilities for municipal, commercial, and residential developments.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <img src="images/img_sewer1.jpg" alt="Underground Water & Sewer">
+        <div class="service-card-overlay">
+          <span class="service-card-num">01</span>
+          <h3>Underground Water &amp; Sewer</h3>
+          <a href="services.html#sewer" class="service-card-arrow">Learn More →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="images/img_sidewalk1.jpg" alt="Sidewalk & Flatwork">
+        <div class="service-card-overlay">
+          <span class="service-card-num">02</span>
+          <h3>Sidewalk &amp; Flatwork</h3>
+          <a href="services.html#sidewalk" class="service-card-arrow">Learn More →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="images/img_sewer3.jpg" alt="Site Grading">
+        <div class="service-card-overlay">
+          <span class="service-card-num">03</span>
+          <h3>Site Grading</h3>
+          <a href="services.html#grading" class="service-card-arrow">Learn More →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="images/img_concrete2.jpg" alt="Concrete Supply">
+        <div class="service-card-overlay">
+          <span class="service-card-num">04</span>
+          <h3>Concrete Supply</h3>
+          <a href="services.html#concrete" class="service-card-arrow">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="images/logo.jpg" alt="Wappel Construction">
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">230 10th Ave, Regina, SK &nbsp;|&nbsp; (306) 569-3000 &nbsp;|&nbsp; © 2025 Wappel Construction</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

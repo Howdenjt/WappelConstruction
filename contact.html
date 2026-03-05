@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Wappel Construction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #1a3a6b; --blue-mid: #2756a8; --blue-light: #d6e4f7;
+      --accent: #c8a84b; --white: #ffffff; --offwhite: #f7f8fa;
+      --text: #1e2a3a; --text-muted: #5a6a7e; --border: #dde4ee;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; color: var(--text); background: var(--white); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 72px;
+      box-shadow: 0 2px 16px rgba(26,58,107,0.07);
+    }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo img { height: 52px; object-fit: contain; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-weight: 600; font-size: 15px; text-decoration: none; color: var(--text);
+      letter-spacing: 0.03em; transition: color 0.2s;
+      padding-bottom: 2px; border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--blue-mid); border-bottom-color: var(--blue-mid); }
+
+    .page-hero {
+      margin-top: 72px;
+      background: linear-gradient(135deg, var(--blue) 0%, #0d1e36 100%);
+      padding: 80px 0 72px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('images/img_sewer2.jpg') center 40%/cover no-repeat;
+      opacity: 0.13;
+    }
+    .page-hero-content { position: relative; z-index: 1; }
+    .page-hero-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+    }
+    .page-hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(48px, 6vw, 80px); font-weight: 800;
+      text-transform: uppercase; color: var(--white); line-height: 1.0;
+    }
+    .page-hero p {
+      color: rgba(255,255,255,0.72); font-size: 17px;
+      margin-top: 14px; max-width: 540px; margin-left: auto; margin-right: auto; line-height: 1.65;
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
+    .section-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--blue-mid); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(36px, 4vw, 52px); font-weight: 700;
+      text-transform: uppercase; color: var(--blue); line-height: 1.1;
+    }
+    .section-title span { color: var(--blue-mid); }
+
+    /* OUR STORY */
+    .story-section { padding: 96px 0; background: var(--white); }
+    .story-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .story-img { border-radius: 4px; overflow: hidden; box-shadow: 0 20px 60px rgba(26,58,107,0.14); aspect-ratio: 4/3; }
+    .story-img img { width: 100%; height: 100%; object-fit: cover; }
+    .story-text p { font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-top: 18px; }
+
+    /* STATS */
+    .stats-strip { background: var(--blue); padding: 56px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-item { padding: 28px 24px; text-align: center; border-right: 1px solid rgba(255,255,255,0.15); }
+    .stat-item:last-child { border-right: none; }
+    .stat-number { font-family: 'Barlow Condensed', sans-serif; font-size: 58px; font-weight: 800; line-height: 1; color: var(--accent); margin-bottom: 6px; }
+    .stat-label { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.68); line-height: 1.4; }
+
+    /* HEALTH & SAFETY */
+    .safety-section { padding: 96px 0; background: var(--offwhite); }
+    .safety-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .safety-img { border-radius: 4px; overflow: hidden; box-shadow: 0 16px 48px rgba(26,58,107,0.12); aspect-ratio: 4/3; }
+    .safety-img img { width: 100%; height: 100%; object-fit: cover; }
+    .safety-text p { font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-top: 18px; }
+    .safety-certs { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: center; }
+    .cert-badge {
+      background: var(--white); border: 1px solid var(--border); border-radius: 4px;
+      padding: 14px 18px; display: flex; align-items: center; justify-content: center;
+      height: 76px; min-width: 110px; transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .cert-badge:hover { box-shadow: 0 4px 16px rgba(26,58,107,0.1); border-color: var(--blue-mid); }
+    .cert-badge img { max-height: 48px; max-width: 120px; object-fit: contain; }
+    .cert-badge.dark { background: #1a1a1a; border-color: #1a1a1a; }
+
+    /* ASSOCIATIONS */
+    .assoc-section { padding: 80px 0; background: var(--white); }
+    .assoc-header { text-align: center; margin-bottom: 48px; }
+    .assoc-header p.section-desc { font-size: 16px; color: var(--text-muted); margin-top: 14px; }
+    .assoc-grid {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      align-items: center; gap: 20px;
+    }
+    .assoc-tile {
+      background: var(--offwhite); border: 1px solid var(--border); border-radius: 4px;
+      padding: 18px 28px; display: flex; align-items: center; justify-content: center;
+      height: 90px; min-width: 150px; flex: 0 0 auto;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .assoc-tile:hover { box-shadow: 0 4px 20px rgba(26,58,107,0.1); border-color: var(--blue-mid); }
+    .assoc-tile img { max-height: 58px; max-width: 170px; object-fit: contain; }
+    .assoc-tile.dark { background: #1c1c1c; border-color: #1c1c1c; }
+
+    /* COMMUNITY */
+    .community-section { padding: 96px 0; background: var(--offwhite); }
+    .community-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .community-img { border-radius: 4px; overflow: hidden; box-shadow: 0 16px 48px rgba(26,58,107,0.12); aspect-ratio: 4/3; }
+    .community-img img { width: 100%; height: 100%; object-fit: cover; }
+    .community-text p { font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-top: 18px; }
+
+    /* CTA */
+    .cta-strip { background: var(--blue); padding: 64px 0; text-align: center; }
+    .cta-strip h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(32px, 4vw, 52px); font-weight: 700; text-transform: uppercase; color: var(--white); margin-bottom: 12px; }
+    .cta-strip h2 span { color: var(--accent); }
+    .cta-strip p { color: rgba(255,255,255,0.72); font-size: 17px; margin-bottom: 32px; }
+
+    footer { background: #0d1e36; padding: 48px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .footer-logo img { height: 44px; filter: brightness(0) invert(1); opacity: 0.85; }
+    .footer-copy { color: rgba(255,255,255,0.45); font-size: 13px; }
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a { color: rgba(255,255,255,0.55); font-size: 14px; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .story-inner, .safety-inner, .community-inner { grid-template-columns: 1fr; gap: 40px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 16px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 13px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html"><img src="images/logo.jpg" alt="Wappel Construction"></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <p class="page-hero-label">Who We Are</p>
+    <h1>About Wappel Construction</h1>
+    <p>A Regina-based, family-run civil construction company with over 70 years of experience building Saskatchewan's infrastructure.</p>
+  </div>
+</div>
+
+<!-- OUR STORY -->
+<section class="story-section">
+  <div class="container">
+    <div class="story-inner">
+      <div class="story-text">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">Built on <span>Family &amp; Hard Work</span></h2>
+        <p>Wappel Construction Co. Ltd. has been a Regina, Saskatchewan based company since 1952, specializing in sewer and water construction, site grading and earthworks, and concrete paving, curb, gutter and sidewalk construction. Wappel Construction is a ready-mix concrete supplier serving the Regina area.</p>
+        <p>The organization is a long-standing, family-run business that has contributed to the growth of the City of Regina and the Province of Saskatchewan for over 70 years. In the early years, the scope of the business was limited to concrete supply and sidewalk construction. As demand for construction services grew, operations expanded and the company moved to its current location at 230 – 10th Avenue East in 1962.</p>
+        <p>Today, Wappel Construction proudly serves municipalities and private developers in developing and revitalizing Regina and Saskatchewan.</p>
+      </div>
+      <div class="story-img">
+        <img src="images/img_sewer3.jpg" alt="Wappel Construction job site">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">1952</div>
+        <div class="stat-label">Founded in<br>Regina, SK</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">70+</div>
+        <div class="stat-label">Years in<br>Business</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Core Service<br>Divisions</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Concrete Plant<br>Locations</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HEALTH & SAFETY -->
+<section class="safety-section">
+  <div class="container">
+    <div class="safety-inner">
+      <div class="safety-img">
+        <img src="images/img_sewer4.jpg" alt="Safety on the job site">
+      </div>
+      <div class="safety-text">
+        <p class="section-label">Health &amp; Safety</p>
+        <h2 class="section-title">Safety is Our <span>Top Priority</span></h2>
+        <p>Safety is a core value at Wappel Construction — not just a requirement. We hold ourselves to the highest standards to protect our employees, our clients, and the communities we work in.</p>
+        <p>Wappel Construction is COR certified by the Heavy Construction Safety Association of Saskatchewan. Our safety program is internally audited annually and externally audited every three years. We are also ISN compliant with a higher-than-average industry rating.</p>
+        <div class="safety-certs">
+          <div class="cert-badge">
+            <img src="images/cert_cor.png" alt="COR National Standard">
+          </div>
+          <div class="cert-badge">
+            <img src="images/cert_hcsas.png" alt="Heavy Construction Safety Association of Saskatchewan">
+          </div>
+          <div class="cert-badge dark">
+            <img src="images/cert_isn.png" alt="ISN">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSOCIATIONS -->
+<section class="assoc-section">
+  <div class="container">
+    <div class="assoc-header">
+      <p class="section-label">Industry Memberships</p>
+      <h2 class="section-title">Our <span>Associations</span></h2>
+      <p class="section-desc">Recognized for excellence in safety, management, and industry standards across Saskatchewan.</p>
+    </div>
+    <div class="assoc-grid">
+      <div class="assoc-tile">
+        <img src="images/cert_shca.png" alt="Saskatchewan Heavy Construction Association">
+      </div>
+      <div class="assoc-tile dark">
+        <img src="images/cert_shca95.png" alt="SHCA 95th Anniversary">
+      </div>
+      <div class="assoc-tile">
+        <img src="images/cert_rhba.jpg" alt="Regina &amp; Region Home Builders Association">
+      </div>
+      <div class="assoc-tile dark">
+        <img src="images/cert_concrete_sask.png" alt="Concrete Sask">
+      </div>
+      <div class="assoc-tile">
+        <img src="images/cert_cor.png" alt="COR National Standard">
+      </div>
+      <div class="assoc-tile">
+        <img src="images/cert_hcsas.png" alt="HCSAS">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community-section">
+  <div class="container">
+    <div class="community-inner">
+      <div class="community-img">
+        <img src="images/img_sidewalk3.jpg" alt="Wappel Construction community project">
+      </div>
+      <div class="community-text">
+        <p class="section-label">Community</p>
+        <h2 class="section-title">Invested in <span>Saskatchewan</span></h2>
+        <p>Wappel Construction is proud to call Regina home. For over 70 years, our work has helped shape the streets, utilities, and neighbourhoods of this city and province.</p>
+        <p>As a family business, we understand the importance of the communities where we live and work. We are committed to operating with honesty, excellent workmanship, and respect for the people and places around us — values that have guided us since 1952.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-strip">
+  <div class="container">
+    <h2>Ready to <span>Work Together?</span></h2>
+    <p>Contact our team to discuss your next civil construction project.</p>
+    <a href="contact.html" style="display:inline-block; background:var(--accent); color:#1a1a1a; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; padding:16px 40px; border-radius:3px; text-decoration:none;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Get In Touch</a>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo"><img src="images/logo.jpg" alt="Wappel Construction"></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">230 10th Ave, Regina, SK &nbsp;|&nbsp; (306) 569-3000 &nbsp;|&nbsp; © 2025 Wappel Construction</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
